@@ -1,0 +1,45 @@
+class Solution {
+    private int index = 0;
+
+    public boolean parseBoolExpr(String expression) {
+        char ch = expression.charAt(index++);
+
+        if (ch == 't') {
+            return true;
+        }
+        if (ch == 'f') {
+            return false;
+        }
+
+        // For '!', '&', or '|', skip the opening '('
+        index++;
+
+        if (ch == '!') {
+            boolean inner = parseBoolExpr(expression);
+            // Skip the closing ')'
+            index++;
+            return !inner;
+        }
+
+        boolean isAnd = (ch == '&');
+        // Identity element: true for AND, false for OR
+        boolean result = isAnd;
+
+        while (true) {
+            boolean subResult = parseBoolExpr(expression);
+            if (isAnd) {
+                result &= subResult;
+            } else {
+                result |= subResult;
+            }
+
+            char delimiter = expression.charAt(index++);
+            if (delimiter == ')') {
+                break;
+            }
+            // delimiter is ',', continue to the next sub-expression
+        }
+
+        return result;
+    }
+}
