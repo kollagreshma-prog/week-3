@@ -1,0 +1,13 @@
+class Solution {
+    public int findTheWinner(int n, int k) {
+        int winner = 0; // Base case: with 1 friend (0-indexed), index 0 is the winner
+
+        // Build up the solution from 2 friends up to n friends
+        for (int i = 2; i <= n; i++) {
+            winner = (winner + k) % i;
+        }
+
+        // Convert 0-based index back to 1-based friend number
+        return winner + 1;
+    }
+}
