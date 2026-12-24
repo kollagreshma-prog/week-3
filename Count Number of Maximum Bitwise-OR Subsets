@@ -1,0 +1,30 @@
+class Solution {
+    private int maxOr = 0;
+    private int count = 0;
+
+    public int countMaxOrSubsets(int[] nums) {
+        // The maximum bitwise OR of any subset is the bitwise OR of all elements
+        for (int num : nums) {
+            maxOr |= num;
+        }
+
+        backtrack(nums, 0, 0);
+        return count;
+    }
+
+    private void backtrack(int[] nums, int index, int currentOr) {
+        if (index == nums.length) {
+            // Non-empty subsets are only formed if at least one element contributed
+            if (currentOr == maxOr) {
+                count++;
+            }
+            return;
+        }
+
+        // Branch 1: include nums[index]
+        backtrack(nums, index + 1, currentOr | nums[index]);
+
+        // Branch 2: exclude nums[index]
+        backtrack(nums, index + 1, currentOr);
+    }
+}
