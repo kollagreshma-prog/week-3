@@ -1,0 +1,85 @@
+
+import java.util.*;
+
+class Solution {
+    public String countOfAtoms(String formula) {
+        Stack<TreeMap<String, Integer>> stack = new Stack<>();
+
+        stack.push(new TreeMap<>());
+
+        int i = 0;
+        int n = formula.length();
+
+        while (i < n) {
+            char ch = formula.charAt(i);
+
+            if (ch == '(') {
+                stack.push(new TreeMap<>());
+                i++;
+            }
+            else if (ch == ')') {
+                TreeMap<String, Integer> map = stack.pop();
+                i++;
+
+                int num = 0;
+
+                while (i < n && Character.isDigit(formula.charAt(i))) {
+                    num = num * 10 + (formula.charAt(i) - '0');
+                    i++;
+                }
+
+                if (num == 0) {
+                    num = 1;
+                }
+
+                for (String atom : map.keySet()) {
+                    int count = map.get(atom) * num;
+
+                    stack.peek().put(atom,
+                        stack.peek().getOrDefault(atom, 0) + count);
+                }
+            }
+            else {
+                String atom = "";
+
+                atom += formula.charAt(i);
+                i++;
+
+                while (i < n && Character.isLowerCase(formula.charAt(i))) {
+                    atom += formula.charAt(i);
+                    i++;
+                }
+
+                int num = 0;
+
+                while (i < n && Character.isDigit(formula.charAt(i))) {
+                    num = num * 10 + (formula.charAt(i) - '0');
+                    i++;
+                }
+
+                if (num == 0) {
+                    num = 1;
+                }
+
+                stack.peek().put(atom,
+                    stack.peek().getOrDefault(atom, 0) + num);
+            }
+        }
+
+        StringBuilder result = new StringBuilder();
+
+        TreeMap<String, Integer> map = stack.pop();
+
+        for (String atom : map.keySet()) {
+            result.append(atom);
+
+            int count = map.get(atom);
+
+            if (count > 1) {
+                result.append(count);
+            }
+        }
+
+        return result.toString();
+    }
+}
