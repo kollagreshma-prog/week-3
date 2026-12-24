@@ -1,0 +1,22 @@
+class Solution {
+    public int integerReplacement(int n) {
+        long num = n; // Use long to prevent overflow when n == Integer.MAX_VALUE
+        int operations = 0;
+
+        while (num > 1) {
+            if ((num & 1L) == 0L) {
+                // Even: divide by 2
+                num >>= 1;
+            } else if (num == 3L || (num & 3L) == 1L) {
+                // Odd ending in 01 (or special case 3): decrement to create trailing zeros
+                num--;
+            } else {
+                // Odd ending in 11: increment to carry and create trailing zeros
+                num++;
+            }
+            operations++;
+        }
+
+        return operations;
+    }
+}
